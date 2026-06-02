@@ -62,13 +62,12 @@ Windows, macOS, and Linux.
 - **Git** (check with `git --version`).
 - That's it — the server has **no npm dependencies to build or compile** (it uses only Node's built-in modules).
 
-### 1. Get the code and switch to this branch
+### 1. Get the code
 ```sh
 git clone https://github.com/mcadlearnings-eng/StudentToWork101Guide.git
 cd StudentToWork101Guide
-git checkout initial-import
 ```
-> Already have the repo? Just run `git fetch` then `git checkout initial-import` (or `git pull`).
+> Already have the repo? Just run `git pull` to get the latest on `main`.
 
 ### 2. Create your local config file (`.env`)
 The app reads settings from a `.env` file in the project root. Copy the template:
