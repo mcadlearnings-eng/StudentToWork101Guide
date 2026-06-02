@@ -52,30 +52,101 @@ profiles, and knowledge-file storage are backed by Supabase.
 - Security headers on all responses.
 - Production-runtime detection (Vercel) with environment-appropriate defaults.
 
-## Run locally
+## Getting started (run on your machine)
+
+Follow these steps to clone the project and open the website locally. They work on
+Windows, macOS, and Linux.
+
+### Prerequisites
+- **Node.js 20 or newer** (check with `node --version`). Download: https://nodejs.org
+- **Git** (check with `git --version`).
+- That's it — the server has **no npm dependencies to build or compile** (it uses only Node's built-in modules).
+
+### 1. Get the code and switch to this branch
+```sh
+git clone https://github.com/mcadlearnings-eng/StudentToWork101Guide.git
+cd StudentToWork101Guide
+git checkout initial-import
+```
+> Already have the repo? Just run `git fetch` then `git checkout initial-import` (or `git pull`).
+
+### 2. Create your local config file (`.env`)
+The app reads settings from a `.env` file in the project root. Copy the template:
 
 ```sh
-cp .env.example .env      # then edit values (see below)
-npm install               # optional — runtime uses only Node built-ins
-npm start                 # starts on http://localhost:3000
+# macOS / Linux / Git Bash:
+cp .env.example .env
+
+# Windows PowerShell:
+Copy-Item .env.example .env
+
+# Windows Command Prompt:
+copy .env.example .env
 ```
 
-Open `http://localhost:3000`.
+> `.env` is git-ignored, so your secrets stay on your machine and are never committed.
 
-### Minimum configuration
-Set at least the following in `.env`:
+### 3. Fill in the required values in `.env`
+Open `.env` in any editor and set at least these four:
 
 ```txt
-API_KEY=your-openai-api-key            # required for chat replies
+API_KEY=your-openai-api-key            # only needed for live chat replies (see note below)
 SESSION_SECRET=replace-with-a-long-random-string
 ADMIN_EMAIL=admin@aucklanduni.ac.nz
-ADMIN_PASSWORD=replace-with-a-strong-admin-password
+ADMIN_PASSWORD=choose-a-strong-password   # min 8 characters
 ```
 
-In development, `ENABLE_ADMIN_DEMO_LOGIN` and `ENABLE_PREMIUM_DEMO_LOGIN` let you sign in
-instantly as Admin/Premium/Free to explore the UI. The app boots and serves the full UI
-**without** an OpenAI key or Supabase — only live chat replies and Supabase-backed profile/
-knowledge features require them.
+Generate a strong random `SESSION_SECRET` with this command (works on any OS that has Node):
+```sh
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+Copy the output and paste it after `SESSION_SECRET=`.
+
+To explore the UI instantly without creating accounts, also make sure these are enabled:
+```txt
+ENABLE_ADMIN_DEMO_LOGIN=true
+ENABLE_PREMIUM_DEMO_LOGIN=true
+```
+
+### 4. (Optional) Install dev tooling
+```sh
+npm install
+```
+This is **optional** — it only fetches dev tooling. The server runs fine without it.
+
+### 5. Start the server
+```sh
+npm start
+```
+You should see: `AI Assistant demo running at http://localhost:3000`
+
+### 6. Open the website
+Open your browser and go to **http://localhost:3000**.
+
+### 7. Log in to test the features
+You do **not** need a real account to look around:
+
+| To test as… | How |
+|-------------|-----|
+| **Admin** (settings, user management, knowledge files) | Sign in with the `ADMIN_EMAIL` / `ADMIN_PASSWORD` you set in `.env` |
+| **Free / Premium / Admin** | Use the one-click **demo login** buttons (enabled in step 3) |
+
+The full UI, login, plan gating, and admin panels all work **without** an OpenAI key or
+Supabase. **Live chat replies are the only feature that needs a real OpenAI key** — set
+`API_KEY=` in `.env` and restart (step 5) to chat with the assistant.
+
+### Stopping and restarting
+- **Stop** the server: press `Ctrl + C` in the terminal where it's running.
+- **Restart** (e.g. after editing `.env`): run `npm start` again.
+
+### Troubleshooting
+- **`Error: listen EADDRINUSE ... :3000`** — port 3000 is already in use. Either stop the
+  other process, or set a different port in `.env` (e.g. `PORT=3001`) and restart.
+- **`API_KEY is not set on the server`** when sending a chat — add a real OpenAI key to
+  `API_KEY=` in `.env` and restart.
+- **Page won't load** — confirm the terminal shows `AI Assistant demo running...` and that
+  you opened the same port shown there.
+- **Old Node version errors** — upgrade to Node 20+ (`node --version`).
 
 ### Optional integrations
 - **OpenAI**: `API_KEY` — required for assistant replies.
