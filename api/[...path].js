@@ -1,0 +1,1 @@
+const{handleRequest:handleRequest}=require("../server");module.exports=handleRequest;

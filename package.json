@@ -1,0 +1,1 @@
+{"name":"enggen731-ai-bot","version":"0.1.0","private":true,"description":"ENGGEN731 demo AI assistant.","main":"server.js","scripts":{"start":"node server.js"},"engines":{"node":">=20"},"keywords":[],"author":"","license":"ISC","devDependencies":{"@playwright/test":"^1.60.0"}}
